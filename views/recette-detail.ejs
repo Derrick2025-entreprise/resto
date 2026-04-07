@@ -1,0 +1,67 @@
+<% titre = recette.titre; %>
+<%- include('layout/header') %>
+
+<article class="row" aria-labelledby="titre-recette">
+  <div class="col-lg-8 mx-auto">
+
+    <% if (recette.image_url) { %>
+      <figure class="mb-4">
+        <img src="<%= recette.image_url %>"
+             class="img-fluid rounded w-100 recipe-detail-img"
+             alt="Foto della ricetta: <%= recette.titre %>">
+      </figure>
+    <% } %>
+
+    <h1 id="titre-recette" class="mb-1"><%= recette.titre %></h1>
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <p class="text-muted mb-0">
+        Di <strong><%= recette.auteur %></strong> —
+        <time datetime="<%= recette.cree_le %>">
+          <%= new Date(recette.cree_le).toLocaleDateString('it-IT') %>
+        </time>
+      </p>
+      <% if (utilisateur) { %>
+        <button class="btn btn-favori btn-favori-lg"
+                data-recette-id="<%= recette.id %>"
+                aria-label="Aggiungi ai preferiti"
+                aria-pressed="false">
+          🤍
+        </button>
+      <% } %>
+    </div>
+
+    <% if (recette.description) { %>
+      <p class="lead"><%= recette.description %></p>
+    <% } %>
+
+    <hr>
+
+    <section aria-labelledby="titre-ingredients">
+      <h2 id="titre-ingredients">Ingredienti</h2>
+      <pre class="ingredients-list bg-light p-3 rounded"><%= recette.ingredients %></pre>
+    </section>
+
+    <section aria-labelledby="titre-etapes" class="mt-4">
+      <h2 id="titre-etapes">Preparazione</h2>
+      <pre class="steps-list bg-light p-3 rounded"><%= recette.etapes %></pre>
+    </section>
+
+    <% if (utilisateur && Number(utilisateur.id) === Number(recette.utilisateur_id)) { %>
+      <aside class="d-flex gap-2 mt-4" aria-label="Azioni sulla ricetta">
+        <a href="/recettes/<%= recette.id %>/modifier" class="btn btn-warning">Modifica</a>
+        <form method="POST" action="/recettes/<%= recette.id %>/supprimer" id="form-supprimer">
+          <button type="button" class="btn btn-danger" id="btn-supprimer"
+                  data-recette-titre="<%= recette.titre %>">
+            Elimina
+          </button>
+        </form>
+      </aside>
+    <% } %>
+
+    <nav aria-label="Navigazione indietro" class="mt-3">
+      <a href="/" class="btn btn-link ps-0">← Torna alla home</a>
+    </nav>
+  </div>
+</article>
+
+<%- include('layout/footer') %>
